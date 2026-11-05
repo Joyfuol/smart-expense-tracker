@@ -30,6 +30,18 @@ getTotalExpenses() {
   }, 0);
 }
 
+getExpensesByCategory() {
+  return this.transactions
+    .filter((transaction) => transaction.type === "expense")
+    .reduce((categories, transaction) => {
+      const category = transaction.category;
+
+      categories[category] =
+        (categories[category] || 0) + transaction.amount;
+
+      return categories;
+    }, {});
+}
 
 getBalance() {
   return this.getTotalIncome() - this.getTotalExpenses();
