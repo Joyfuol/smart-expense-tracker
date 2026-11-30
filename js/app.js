@@ -382,8 +382,8 @@ function renderTransactions(tracker) {
 const transactionsList = document.querySelector("#transactions-list");
 
 const tracker = new ExpenseTracker();
+populateTransactionCategories();
 
-// Update categories when transaction type changes
 typeInput.addEventListener("change", () => {
   populateTransactionCategories();
 });

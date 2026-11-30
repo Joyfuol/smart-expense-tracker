@@ -1128,6 +1128,11 @@ main {
   font-weight: 600;
 }
 
+.financial-performance h3 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
 /* Reports Mobile Layout */
 @media (max-width: 768px) {
   .reports-summary {
