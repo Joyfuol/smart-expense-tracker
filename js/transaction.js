@@ -1,5 +1,12 @@
 export default class Transaction {
-  constructor(description, amount, type, category, date, id = crypto.randomUUID()) {
+  constructor(
+    description,
+    amount,
+    type,
+    category,
+    date,
+    id = crypto.randomUUID(),
+  ) {
     if (!description.trim()) {
       throw new Error("Transaction description is required.");
     }

@@ -1,302 +1,461 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SMART EXPENSE TRACKER</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css" />
     <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-/>
-</head>
-<body>
-    
-    
-   <aside class="sidebar">
-    <nav class="sidebar-nav">
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
         <h1 class="sidebar-title">Smart Expense</h1>
         <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="sidebar-menu">
-            <span></span>
-            <span></span>
-            <span></span>
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="sidebar-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
         <ul class="sidebar-menu" id="sidebar-menu">
-            <li>
-                <a href="#dashboard" class="active">Dashboard</a>
-            </li>
-            <li>
-                <a href="#transactions">Transactions</a>
-            </li>
-            <li>
-                <a href="#categories">Categories</a>
-            </li>
-            <li>
-                <a href="#reports">Reports</a>
-            </li>
-            <li>
-                <a href="#settings">Settings</a>
-            </li>
+          <li>
+            <a href="#dashboard" class="active">Dashboard</a>
+          </li>
+          <li>
+            <a href="#transactions">Transactions</a>
+          </li>
+          <li>
+            <a href="#categories">Categories</a>
+          </li>
+          <li>
+            <a href="#reports">Reports</a>
+          </li>
+          <li>
+            <a href="#settings">Settings</a>
+          </li>
         </ul>
-    </nav>
-</aside>
+      </nav>
+    </aside>
 
     <main>
-        <section id="dashboard" class="welcome-section">
-            <h2 class="sub-heading">Welcome back, 👋</h2>
-            <p>Here's a quick overview of your finances</p>
+      <section id="dashboard" class="welcome-section">
+        <h2 class="sub-heading">
+          Welcome back, <span id="user-name">there</span>! 👋
+        </h2>
+        <p>Here's a quick overview of your finances</p>
 
-            <div class="currency-control">
-                <label for="currency-select">Preferred Currency</label>
+        <p class="balance-label">Current Balance</p>
+        <p class="balance-amount" id="current-balance">₦0.00</p>
+        <button type="button" id="add-transaction-btn">Add Transaction</button>
+      </section>
 
-                <select id="currency-select">
-                    <option value="NGN" data-symbol="₦">🇳🇬 Nigerian Naira (₦)</option>
-                    <option value="USD" data-symbol="$">🇺🇸 US Dollar ($)</option>
-                    <option value="GBP" data-symbol="£">🇬🇧 British Pound (£)</option>
-                    <option value="EUR" data-symbol="€">🇪🇺 Euro (€)</option>
-                    <option value="GHS" data-symbol="GH₵">🇬🇭 Ghanaian Cedi (GH₵)</option>
-                    <option value="CAD" data-symbol="CA$">🇨🇦 Canadian Dollar (CA$)</option>
-                    <option value="AUD" data-symbol="A$">🇦🇺 Australian Dollar (A$)</option>
-                </select>
+      <section class="summary-cards">
+        <article>
+          <p class="card-label">Total Income</p>
+          <p class="card-amount" id="total-income">₦0.00</p>
+        </article>
+
+        <article>
+          <p class="card-label">Total Expenses</p>
+          <p class="card-amount" id="total-expenses">₦0.00</p>
+        </article>
+
+        <article>
+          <p class="card-label">Balance</p>
+          <p class="card-amount" id="balance">₦0.00</p>
+        </article>
+      </section>
+      <section class="expense-breakdown">
+        <h2 class="sub-heading">Expense Breakdown</h2>
+
+        <div class="expense-breakdown-content">
+          <div class="expense-chart">
+            <div class="chart-center">
+              <p class="chart-label">Total Spent</p>
+              <p class="chart-amount" id="total-spent">₦0.00</p>
+            </div>
+          </div>
+
+          <ul class="expense-category-list" id="expense-category-list"></ul>
+        </div>
+      </section>
+
+      <section class="monthly-overview">
+        <div class="overview-header">
+          <h2 class="sub-heading">Financial Overview</h2>
+
+          <select id="overview-period">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+          <select id="overview-month"></select>
+          <select id="overview-year"></select>
+        </div>
+
+        <div class="monthly-overview-content">
+          <div class="monthly-summary-card">
+            <p class="summary-label">Monthly Income</p>
+            <h3 id="monthly-income">₦0.00</h3>
+          </div>
+
+          <div class="monthly-summary-card">
+            <p class="summary-label">Monthly Expenses</p>
+            <h3 id="monthly-expenses">₦0.00</h3>
+          </div>
+        </div>
+      </section>
+
+      <section id="transactions" class="transactions-section">
+        <div class="transactions-header">
+          <h2 class="sub-heading">Transactions</h2>
+          <p>Search and manage your income and expenses.</p>
+        </div>
+
+        <div class="transactions-toolbar">
+          <div class="search-control">
+            <label for="search">Search transactions</label>
+
+            <div class="search-input-wrapper">
+              <input
+                type="text"
+                id="search"
+                name="search"
+                placeholder="Search transactions..."
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-controls="search-suggestions"
+              />
+
+              <div
+                id="search-suggestions"
+                class="search-suggestions"
+                role="listbox"
+                hidden
+              ></div>
+            </div>
+          </div>
+
+          <div class="filter-control">
+            <label for="transaction-filter">Filter by type</label>
+            <select id="transaction-filter" name="transaction-filter">
+              <option value="all">All transactions</option>
+              <option value="income">Income</option>
+              <option value="expense">Expenses</option>
+            </select>
+          </div>
+        </div>
+
+        <section class="add-transaction-section" id="add-transaction">
+          <h2 class="sub-heading">Add Transaction</h2>
+          <p>Record your income or expenses.</p>
+
+          <form id="transaction-form">
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                name="description"
+                placeholder="e.g. Monthly salary"
+                required
+              />
             </div>
 
-            <p class="balance-label">Current Balance</p>
-            <p class="balance-amount" id="current-balance">₦0.00</p>
-            <button type="button" id="add-transaction-btn">Add Transaction</button>
+            <div class="form-group">
+              <label for="amount">
+                Amount (<span id="currency-symbol">₦</span>)
+              </label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="e.g. 50000"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Transaction Type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Salary">Salary</option>
+                <option value="Business">Business</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <button type="submit" class="submit-transaction-btn">
+              Add Transaction
+            </button>
+
+            <p id="form-message" role="status" aria-live="polite"></p>
+          </form>
         </section>
+      </section>
 
-        
-<section class="summary-cards">
-    <article>
-        <p class="card-label">Total Income</p>
-        <p class="card-amount" id="total-income">₦0.00</p>
-    </article>
+      <section class="recent-transactions">
+        <div class="transactions-header">
+          <h2 class="sub-heading">Recent Transactions</h2>
 
-    <article>
-        <p class="card-label">Total Expenses</p>
-        <p class="card-amount" id="total-expenses">₦0.00</p>
-    </article>
+          <button type="button" id="export-transactions-btn" class="export-btn">
+            <i class="fas fa-download"></i>
+            Export CSV
+          </button>
 
-    <article>
-        <p class="card-label">Balance</p>
-        <p class="card-amount" id="balance">₦0.00</p>
-    </article>
-</section>
-       <section class="expense-breakdown">
-  <h2 class="sub-heading">Expense Breakdown</h2>
+          <p id="export-message" class="export-message" aria-live="polite"></p>
+        </div>
 
-  <div class="expense-breakdown-content">
+        <div class="transactions-table-wrapper">
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Category</th>
+                <th scope="col">Type</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Date</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
 
-    <div class="expense-chart">
-      <div class="chart-center">
-        <p class="chart-label">Total Spent</p>
-        <p class="chart-amount" id="total-spent">₦0.00</p>
+            <tbody id="transactions-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="categories" class="categories-section">
+        <div class="categories-header">
+          <h2 class="sub-heading">Categories</h2>
+          <p class="categories-paragraph">
+            Manage your income and expense categories.
+          </p>
+
+          <button type="button" id="add-category-btn">Add Category</button>
+        </div>
+
+        <p id="category-message" class="category-feedback" role="status"></p>
+
+        <form id="category-form" hidden>
+          <div class="form-group">
+            <label for="category-name">Category Name</label>
+            <input
+              type="text"
+              id="category-name"
+              placeholder="e.g. Education"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category-type">Category Type</label>
+            <select id="category-type" required>
+              <option value="">Select category type</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <button type="submit" id="save-category-btn">Save Category</button>
+
+          <button type="button" id="cancel-category-btn">Cancel</button>
+        </form>
+        <div class="categories-content">
+          <div class="category-group">
+            <h3>Income Categories</h3>
+            <ul id="income-categories-list"></ul>
+          </div>
+
+          <div class="category-group">
+            <h3>Expense Categories</h3>
+            <ul id="expense-categories-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Section -->
+      <section id="reports" class="reports-section">
+        <div class="reports-header">
+          <h2 class="sub-heading">Reports</h2>
+          <p>Track your income, expenses and financial activities.</p>
+        </div>
+
+        <!-- Financial Summary Cards -->
+        <div class="reports-summary">
+          <div class="report-card">
+            <h3>Total Income</h3>
+            <p id="report-income">₦0.00</p>
+          </div>
+
+          <div class="report-card">
+            <h3>Total Expenses</h3>
+            <p id="report-expenses">₦0.00</p>
+          </div>
+
+          <div class="report-card">
+            <h3>Net Balance</h3>
+            <p id="report-balance">₦0.00</p>
+          </div>
+        </div>
+
+        <!-- Income vs Expenses Chart -->
+        <div class="income-expenses-report">
+          <h3>Income vs Expenses</h3>
+          <p>Compare your income and expenses for the selected period.</p>
+
+          <div class="comparison-chart">
+            <div class="comparison-item">
+              <div class="comparison-label">
+                <span>Income</span>
+                <strong id="comparison-income">₦0.00</strong>
+              </div>
+              <div class="comparison-bar">
+                <div class="income-bar" id="income-bar"></div>
+              </div>
+            </div>
+
+            <div class="comparison-item">
+              <div class="comparison-label">
+                <span>Expenses</span>
+                <strong id="comparison-expenses">₦0.00</strong>
+              </div>
+              <div class="comparison-bar">
+                <div class="expenses-bar" id="expenses-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Performance -->
+        <div class="financial-performance">
+          <h3>Financial Performance</h3>
+          <p id="financial-performance-message">
+            Your financial performance will appear here.
+          </p>
+        </div>
+      </section>
+
+      <section id="settings" class="settings-section">
+        <div class="settings-header">
+          <h2 class="sub-heading">Settings</h2>
+          <p>Manage your profile and application preferences.</p>
+        </div>
+
+        <!-- Profile Settings -->
+        <div class="settings-card">
+          <h3>Profile Settings</h3>
+          <p>Personalize your expense tracker.</p>
+
+          <div class="profile-input-group">
+            <label for="user-name-input">Your Name</label>
+            <input
+              type="text"
+              id="user-name-input"
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <button type="button" id="save-profile-btn">Save Changes</button>
+
+          <p id="profile-feedback" class="profile-feedback"></p>
+        </div>
+
+        <!-- Currency Settings -->
+        <div class="settings-card">
+          <h3>Currency Preferences</h3>
+          <p>Choose your preferred currency.</p>
+
+          <div class="currency-control">
+            <label for="currency-select" class="currency-heading">
+              Preferred Currency
+            </label>
+
+            <select id="currency-select">
+              <option value="NGN" data-symbol="₦">🇳🇬 Nigerian Naira (₦)</option>
+              <option value="USD" data-symbol="$">🇺🇸 US Dollar ($)</option>
+              <option value="GBP" data-symbol="£">🇬🇧 British Pound (£)</option>
+              <option value="EUR" data-symbol="€">🇪🇺 Euro (€)</option>
+              <option value="GHS" data-symbol="GH₵">
+                🇬🇭 Ghanaian Cedi (GH₵)
+              </option>
+              <option value="CAD" data-symbol="CA$">
+                🇨🇦 Canadian Dollar (CA$)
+              </option>
+              <option value="AUD" data-symbol="A$">
+                🇦🇺 Australian Dollar (A$)
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-card">
+          <h3>Data Management</h3>
+          <p>
+            Manage your financial records. You can clear all transactions and
+            start afresh.
+          </p>
+
+          <button type="button" id="clear-transactions-btn">
+            Clear All Transactions
+          </button>
+
+          <p id="data-feedback" class="data-feedback"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Section -->
+
+    <div class="modal-overlay" id="delete-modal" hidden>
+      <div class="delete-modal">
+        <div class="delete-icon">
+          <span aria-hidden="true">!</span>
+        </div>
+
+        <h2>Delete Transaction?</h2>
+
+        <p>
+          Are you sure you want to delete this transaction? This action cannot
+          be undone.
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-delete-btn">Cancel</button>
+
+          <button type="button" id="confirm-delete-btn">Delete</button>
+        </div>
       </div>
     </div>
 
-    <ul
-      class="expense-category-list"
-      id="expense-category-list"
-    >
-    </ul>
-
-  </div>
-</section>
-        
-<section id="transactions" class="transactions-section">
-    <div class="transactions-header">
-        <h2 class="sub-heading">Transactions</h2>
-        <p>Search and manage your income and expenses.</p>
-    </div>
-
-    <div class="transactions-toolbar">
-        
-<div class="search-control">
-  <label for="search">Search transactions</label>
-
-  <div class="search-input-wrapper">
-    <input
-      type="text"
-      id="search"
-      name="search"
-      placeholder="Search transactions..."
-      autocomplete="off"
-      aria-autocomplete="list"
-      aria-controls="search-suggestions"
-    >
-
-    <div
-      id="search-suggestions"
-      class="search-suggestions"
-      role="listbox"
-      hidden
-    ></div>
-  </div>
-</div>
-
-        <div class="filter-control">
-            <label for="transaction-filter">Filter by type</label>
-            <select id="transaction-filter" name="transaction-filter">
-                <option value="all">All transactions</option>
-                <option value="income">Income</option>
-                <option value="expense">Expenses</option>
-            </select>
-        </div>
-    </div>
-
-
-<section class="add-transaction-section" id="add-transaction">
-  <h2 class="sub-heading">Add Transaction</h2>
-  <p>Record your income or expenses.</p>
-
-  <form id="transaction-form">
-    <div class="form-group">
-      <label for="description">Description</label>
-      <input
-        type="text"
-        id="description"
-        name="description"
-        placeholder="e.g. Monthly salary"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="amount">
-  Amount (<span id="currency-symbol">₦</span>)
-</label>
-      <input
-        type="number"
-        id="amount"
-        name="amount"
-        placeholder="e.g. 50000"
-        min="0.01"
-        step="0.01"
-        required
-      >
-    </div>
-
-    <div class="form-group">
-      <label for="type">Transaction Type</label>
-      <select id="type" name="type" required>
-        <option value="income">Income</option>
-        <option value="expense">Expense</option>
-      </select>
-    </div>
-
-    <div  class="form-group">
-      <label for="category">Category</label>
-      <select id="category" name="category" required>
-        <option value="">Select a category</option>
-        <option value="Salary">Salary</option>
-        <option value="Business">Business</option>
-        <option value="Freelance">Freelance</option>
-        <option value="Food">Food</option>
-        <option value="Transport">Transport</option>
-        <option value="Bills">Bills</option>
-        <option value="Shopping">Shopping</option>
-        <option value="Health">Health</option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="date">Date</label>
-      <input
-        type="date"
-        id="date"
-        name="date"
-        required
-      >
-    </div>
-
-    <button type="submit" class="submit-transaction-btn">
-      Add Transaction
-    </button>
-
-    <p id="form-message" role="status" aria-live="polite"></p>
-  </form>
-</section>
-</section>
-
-
-<section class="recent-transactions">
- <div class="transactions-header">
-  <h2 class="sub-heading">Recent Transactions</h2>
-
-  <button
-    type="button"
-    id="export-transactions-btn"
-    class="export-btn"
-  >
-    <i class="fas fa-download"></i>
-    Export CSV
-  </button>
-
-  <p id="export-message" class="export-message" aria-live="polite"></p>
-</div>
-
-  <div class="transactions-table-wrapper">
-    <table class="transactions-table">
-      <thead>
-        <tr>
-          <th scope="col">Description</th>
-          <th scope="col">Category</th>
-          <th scope="col">Type</th>
-          <th scope="col">Amount</th>
-          <th scope="col">Date</th>
-          <th scope="col">Action</th>
-        </tr>
-      </thead>
-
-      <tbody id="transactions-list"></tbody>
-    </table>
-  </div>
-</section>
-    
-    </main>
-
-     <script type="module" src="js/app.js"></script>
-    <div class="modal-overlay" id="delete-modal" hidden>
-  <div class="delete-modal">
-    <div class="delete-icon">
-      <span aria-hidden="true">!</span>
-    </div>
-
-    <h2>Delete Transaction?</h2>
-
-    <p>
-      Are you sure you want to delete this transaction?
-      This action cannot be undone.
-    </p>
-
-    <div class="modal-actions">
-      <button type="button" id="cancel-delete-btn">
-        Cancel
-      </button>
-
-      <button type="button" id="confirm-delete-btn">
-        Delete
-      </button>
-    </div>
-  </div>
-</div>
-</body>
-</html>
-
-
-    
-
-    
-
-
     <script type="module" src="js/app.js"></script>
-    
-</body>
+  </body>
 </html>
-
